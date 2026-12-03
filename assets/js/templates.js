@@ -65,7 +65,7 @@ export const TEXT_COLORS = { White: '#F5F5F5', Midnight: '#14141A', Lime: '#B4F1
 export const LAYOUTS = { center: 'A · Centred', header: 'B · Header', left: 'C · Left', headliner: 'D · Headliner', split: 'E · Split', bottom: 'F · Bottom', half: 'G · Half image', window: 'H · Window' };
 // THE MAZE palettes, taken from the real MAZE flyers (Halloween at The Train Station, the Arts District block party) + a night one
 export const MAZE = {
-  orange: { label: 'Halloween orange', base: '#FF4A1A', blobs: ['#FFB23E', '#FF7D21', '#E5301A', '#FFC24A'], block: '#9A93E0', alt: null, grad: ['#C8200F', '#FF4A1A', '#FF8A2A', '#FFC24A'] },
+  orange: { label: 'Halloween orange', base: '#FF4A1A', blobs: ['#FFB23E', '#FF7D21', '#E5301A', '#FFC24A'], block: '#9590D8', alt: null, grad: ['#C21E0E', '#FF3D17', '#FF6A1F', '#FFA23A'] },
   violet: { label: 'Block party violet', base: '#5233C9', blobs: ['#8C6BF2', '#1E1550', '#A980F5', '#3A2A9A'], block: '#9A62E8', alt: '#0D0A18', grad: ['#1E1550', '#4A2DB8', '#8C6BF2', '#D9C8FF'] },
   night: { label: 'Night lime', base: '#14141A', blobs: ['#2F4214', '#2C2560', '#4A3FA0', '#1B2A0E'], block: '#A79BEE', alt: null, grad: ['#0B0B10', '#1B2A0E', '#2C2560', '#4A3FA0'] },
   ice: { label: 'Ice lilac', base: '#E6E8F5', blobs: ['#C9C2F6', '#F5F6FC', '#B9B0F0', '#DDE9C5'], block: '#A79BEE', alt: null, ink: '#14141A', grad: ['#B9B0F0', '#D9D6F5', '#EEF0F8', '#F5F6FC'] },
@@ -337,13 +337,16 @@ function maze(s) {
   // the field, as on the real flyers: a photo blurred to colour and gradient-mapped to the palette, with a fine grain.
   // A background loop or photo chosen in the builder becomes that field (a loop keeps moving), so picking one always shows.
   const B = BACKGROUNDS[s.bg], fsrc = B?.video ? B.video + '#video' : s.bg === 'custom' && s.bgSrc ? s.bgSrc : photoSrc(s.mazePhoto || s.photo || 'party-05');
-  const fxo = JSON.stringify({ mode: 'gradmap', grad: 'custom', stops: P.grad, blur: 40, contrast: 1.1, grain: .14, zoom: 1.15 });
+  const fxo = JSON.stringify({ mode: 'gradmap', grad: 'custom', stops: P.grad, blur: 24, contrast: 1.3, grain: .22, zoom: 1.15 });
   const field = s.mazeField !== 'blobs' ? `<canvas class="fxc mz-field" data-fx='${fxo}' data-src="${esc(fsrc)}" data-w="${W}" data-h="${H}" width="${W}" height="${H}" style="background:${P.base}"></canvas>`
     : `<div class="mz-field" style="background:${blobs},${P.base};${own ? '' : 'mix-blend-mode:color;opacity:.72'}"></div>`;
   const ink = s.textColor || P.ink || '#B4F152';
   const mz = mz0;
   const logo = `<div class="mz-logo" style="left:${ox + lx * c + c / 2 - mz / 2}px;top:${oy + ly * c + c / 2 - mz / 2}px;width:${mz}px;height:${mz}px;color:${s.logoColor || ink}">${LOGO['the-maze']}</div>`;
-  const names = s.artists.map(a => { const t = a.name + (a.note ? ' ' + a.note : ''); const base = ls ? 130 : bbd ? 118 : sq ? 128 : 165, px = Math.min(base, (ls ? 1000 : W - 2 * M + 40) / (Math.max(4, t.length) * .42)); return `<div class="mz-n" style="font-size:${px.toFixed(1)}px">${esc(t)}</div>`; }).join('');
+  // names as on the real MAZE flyers: the first three share one size (never stretched to the width), support acts after
+  // them a step smaller; a long name only shrinks to fit
+  const nameMax = (ls ? 1000 : W - 2 * M) * .94;
+  const names = s.artists.map((a, i) => { const t = a.name + (a.note ? ' ' + a.note : ''); const base = (ls ? 118 : bbd ? 118 : sq ? 112 : st ? 150 : 140) * (i >= 3 ? .62 : 1), px = Math.min(base, nameMax / (Math.max(4, t.length) * .42)); return `<div class="mz-n" style="font-size:${px.toFixed(1)}px">${esc(t)}</div>`; }).join('');
   const support = s.support ? Z('artists', `<div class="mz-mono" style="font-size:32px">SUPPORT BY:&nbsp;&nbsp;${esc(s.support)}</div>`) : '';
   const dateL = Z('date', `<div class="mz-mono" style="font-size:32px">${esc(s.date)},&nbsp;&nbsp;${esc(s.title)}</div>`);
   const sub = s.subtitle ? Z('subtitle', `<div class="mz-n" style="font-size:46px">${esc(s.subtitle)}</div>`) : '';
@@ -356,7 +359,7 @@ function maze(s) {
     text = `<div class="stack l main" style="left:385px;right:${M}px;top:96px">${dateL}${gap(18)}${sub}${Z('artists', names)}${support ? gap(22) + support : ''}${gap(30)}${pill}${gap(44)}${ven}</div>`;
   } else {
     const above = s.pillPos === 'above';
-    text = `<div class="stack c main" style="top:${top}px;padding:0 ${M - 24}px">${dateL}${gap(sub ? 10 : 22)}${sub}${gap(sub ? 18 : 0)}${above ? pill + gap(24) : ''}${Z('artists', names)}${support ? gap(26) + support : ''}${above ? '' : gap(sq ? 26 : 34) + pill}${gap(sq ? 30 : st ? 70 : bbd ? 29 : 90)}${ven}</div>`;
+    text = `<div class="stack c main" style="top:${top}px;padding:0 ${M - 24}px">${dateL}${gap(sub ? 10 : 22)}${sub}${gap(sub ? 18 : 0)}${above ? pill + gap(24) : ''}${Z('artists', names)}${support ? gap(26) + support : ''}${above ? '' : gap(sq ? 26 : 34) + pill}${gap(sq ? 30 : st ? 70 : bbd ? 48 : 90)}${ven}</div>`;
   }
   return `<div class="mz">${own ? field : field}<svg class="mz-blocks" shape-rendering="crispEdges" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${rects}</svg><div class="mz-grain"></div></div>${logo}<div class="mz-ink" style="color:${ink};--mzc:${ink}">${text}</div>`;
 }

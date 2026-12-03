@@ -20,7 +20,7 @@ Plain requests like:
 3. **Look at every PNG you produce** before handing it over. Check: no text cut off, nothing in the story unsafe zones (top 250 px / bottom 340 px), names spelled exactly as given, one accent colour only.
 4. Hand back the files and a one-line summary per file. If the request needs something the templates cannot do, say so and propose the closest template; do not invent a new layout.
 
-The human alternative is `builder.html` (open it from a local server: `npm run serve`, then http://localhost:8790/builder.html). Its "Copy spec" button produces exactly this JSON. "Export MP4" records one post's loop in the browser (10 s; with an uploaded video, the start / end / length set in its Video panel, up to 60 s); "Transparent PNG" saves the type and logos with no background (WebCodecs H.264, `assets/vendor/mp4-muxer.mjs`); for batches use the CLI.
+The human alternative is `builder.html` (open it from a local server: `npm run serve`, then http://localhost:8790/builder.html). Its "Copy spec" button produces exactly this JSON. "Export MP4" records one post's loop in the browser (10 s; with an uploaded video, the start / end / length set in its Video panel, up to 60 s); "Layered PSD" / "Layers ZIP" split the post into layers for video editors (PSD via the vendored `assets/vendor/ag-psd.mjs`; the ZIP via `fflate.mjs` adds full-size PNG layers, the background alone as an MP4 and a READ ME); "Transparent PNG" saves the type and logos with no background (WebCodecs H.264, `assets/vendor/mp4-muxer.mjs`); for batches use the CLI.
 
 ## Spec fields (defaults in `assets/js/templates.js` → `DEFAULT`)
 | field | values | notes |
