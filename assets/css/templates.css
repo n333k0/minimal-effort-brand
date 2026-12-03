@@ -14,7 +14,8 @@
 .ab .bg video, .ab .bg img { transform: scale(1.02); }
 .ab .shade, .ab .layer { position: absolute; inset: 0; }
 .ab .shade { pointer-events: none; }
-.ab.no-bg .bg, .ab.no-bg .dust { display: none; }
+.ab.no-bg .bg, .ab.no-bg .dust, .ab.no-bg .shade { display: none; }
+.ab.no-bg .mz-field, .ab.no-bg .mz-grain { display: none; }   /* THE MAZE's own colour field; its blocks stay */
 .ab.no-bg { background: transparent !important; }
 .ab .dust { position: absolute; inset: 0; background: url(../tex/dust.jpg) center / cover; mix-blend-mode: screen; opacity: .5; pointer-events: none; }
 /* textures (spec.tex): over the background, under the type */

@@ -6,7 +6,9 @@ import { drawFx, loadSource } from './fx.js?v=20261119b';
 
 const live = new Set();
 let raf = 0, frozen = false, last = 0;
-const LOOP = 10000;
+let LOOP = 10000;
+// the builder stretches the effect loop to fit a trimmed video (one cycle of the export); everything else keeps 10 s
+export const setLoop = ms => { LOOP = ms > 0 ? ms : 10000; };
 function tick(now) {
   raf = requestAnimationFrame(tick);
   if (frozen || now - last < 90) return; last = now;
@@ -22,10 +24,11 @@ export function seekTo(v, sec) {
   return new Promise(r => { const t = setTimeout(r, 2000); v.addEventListener('seeked', () => { clearTimeout(t); r(); }, { once: true }); v.currentTime = s; });
 }
 // Draw every effect canvas inside root at loop time t (0..1), seeking video sources first. Leaves the page's live loop alone.
-export async function fxFrame(root, t) {
+// videoAt: the source video's time in seconds for this frame (a trimmed upload), instead of t across the 10 s loop.
+export async function fxFrame(root, t, { videoAt } = {}) {
   for (const c of root.querySelectorAll('canvas[data-fx]')) {
     if (!c._src) continue;
-    if (c._src.tagName === 'VIDEO') await seekTo(c._src, t * LOOP / 1000);
+    if (c._src.tagName === 'VIDEO') await seekTo(c._src, videoAt ?? t * 10);
     try { drawFx(c, c._src, c._o, t); } catch (e) { }
   }
 }
