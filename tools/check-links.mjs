@@ -6,7 +6,7 @@ for (const page of ['index.html', 'builder.html']) {
   const h = fs.readFileSync(path.join(ROOT, page), 'utf8');
   for (const m of h.matchAll(/(?:href|src|poster)="([^"#:]+?)"/g)) {
     const u = m[1]; if (/^(https?|mailto|data)/.test(u) || u.includes('${')) continue; n++;
-    if (!fs.existsSync(path.join(ROOT, decodeURIComponent(u)))) { bad++; console.log('MISSING', page, u); }
+    if (!fs.existsSync(path.join(ROOT, decodeURIComponent(u.split(/[?#]/)[0])))) { bad++; console.log('MISSING', page, u); }
   }
   for (const m of h.matchAll(/url\(([^)'"]+)\)/g)) { const u = m[1]; if (u.startsWith('data') || u.includes('${')) continue; n++; if (!fs.existsSync(path.join(ROOT, u))) { bad++; console.log('MISSING css', page, u); } }
 }

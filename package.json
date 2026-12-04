@@ -10,9 +10,18 @@
     "kit": "node tools/build-kit.mjs",
     "pdf": "node tools/build-pdf.mjs",
     "pack": "sh tools/pack.sh",
-    "check": "node tools/check-links.mjs"
+    "check": "node tools/check-links.mjs",
+    "fetch-media": "node tools/fetch-media.mjs",
+    "examples": "node tools/examples/build-examples.mjs",
+    "anim": "node tools/render-anim.mjs",
+    "fields": "node tools/render-fields.mjs",
+    "mockups": "python3 tools/build-mockups5.py",
+    "prores": "node tools/to-prores.mjs"
   },
   "devDependencies": {
     "playwright": "^1.56.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -10,7 +10,8 @@
    "story",
    "square",
    "landscape"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "second-wind",
@@ -19,7 +20,8 @@
   "bg": "pstreak",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "second-wind",
@@ -28,7 +30,8 @@
   "bg": "pblue",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "second-wind",
@@ -37,7 +40,8 @@
   "bg": "lfog",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -48,7 +52,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -59,7 +64,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -70,7 +76,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -80,7 +87,8 @@
   "bg": "flow",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -90,7 +98,8 @@
   "bg": "bloom",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -100,7 +109,8 @@
   "labelColor": "#B4F152",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -111,7 +121,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -121,7 +132,8 @@
   "bg": "holo",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -134,7 +146,8 @@
    "feed",
    "story",
    "landscape"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "lineup",
@@ -147,7 +160,8 @@
    "feed",
    "story",
    "landscape"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "poster",
@@ -1777,7 +1791,8 @@
    "story",
    "square",
    "landscape"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "maze",
@@ -1812,7 +1827,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "maze",
@@ -1842,7 +1858,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "maze",
@@ -1872,7 +1889,8 @@
   "formats": [
    "feed"
   ],
-  "seed": 11
+  "seed": 11,
+  "noteInline": "same"
  },
  {
   "group": "maze",
@@ -1903,7 +1921,8 @@
   "formats": [
    "feed"
   ],
-  "seed": 4
+  "seed": 4,
+  "noteInline": "same"
  },
  {
   "group": "maze",
@@ -1934,7 +1953,8 @@
   "formats": [
    "feed"
   ],
-  "seed": 19
+  "seed": 19,
+  "noteInline": "same"
  },
  {
   "group": "formats",
@@ -2397,7 +2417,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce",
@@ -2413,7 +2434,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce",
@@ -2429,7 +2451,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce",
@@ -2445,7 +2468,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2457,7 +2481,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2468,7 +2493,8 @@
   "photo": "party-06",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2479,7 +2505,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2491,7 +2518,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2503,7 +2531,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2515,7 +2544,8 @@
   "prize": "Win 4 × VIP tickets",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2532,7 +2562,8 @@
   "photo": "party-03",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "giveaway",
@@ -2549,7 +2580,8 @@
   "photo": "party-02",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2561,7 +2593,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2573,7 +2606,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2584,7 +2618,8 @@
   "bg": "waves",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2595,7 +2630,8 @@
   "bg": "bstreak",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2606,7 +2642,8 @@
   "bg": "spectrum",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2617,7 +2654,8 @@
   "bg": "lime",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2628,7 +2666,8 @@
   "bg": "pdeep",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2641,7 +2680,8 @@
    "feed"
   ],
   "ctaOn": false,
-  "dust": true
+  "dust": true,
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2653,7 +2693,8 @@
   "formats": [
    "feed"
   ],
-  "wrap": "line"
+  "wrap": "line",
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2664,7 +2705,8 @@
   "bg": "lfog",
   "formats": [
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2682,7 +2724,8 @@
    "cell": 11,
    "contrast": 1.3
   },
-  "photo": "party-05"
+  "photo": "party-05",
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2699,7 +2742,8 @@
    "grad": "lime-lilac",
    "cell": 12
   },
-  "photo": "party-04"
+  "photo": "party-04",
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2710,7 +2754,8 @@
   "bg": "istreak",
   "formats": [
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "status",
@@ -2721,7 +2766,8 @@
   "bg": "bfog",
   "formats": [
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2732,7 +2778,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2742,7 +2789,8 @@
   "bg": "ribbon",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2752,7 +2800,8 @@
   "bg": "holo",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2764,7 +2813,8 @@
    "feed",
    "story"
   ],
-  "dust": true
+  "dust": true,
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2774,7 +2824,8 @@
   "bg": "lilac",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2785,7 +2836,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2795,7 +2847,8 @@
   "bg": "limesolid",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2806,7 +2859,8 @@
   "formats": [
    "feed"
   ],
-  "photo": "party-03"
+  "photo": "party-03",
+  "noteInline": "same"
  },
  {
   "group": "calendar",
@@ -2816,7 +2870,8 @@
   "bg": "pstreak",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2826,7 +2881,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2838,7 +2894,8 @@
   ],
   "bg": "icesolid",
   "object": "case",
-  "hireHead": "CREW CALL"
+  "hireHead": "CREW CALL",
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2850,7 +2907,8 @@
   ],
   "bg": "lilacsolid",
   "object": "tape",
-  "hireHead": "HELP WANTED"
+  "hireHead": "HELP WANTED",
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2860,7 +2918,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2870,7 +2929,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2880,7 +2940,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "hiring",
@@ -2890,7 +2951,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2901,7 +2963,8 @@
   "formats": [
    "feed",
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2911,7 +2974,8 @@
   "bg": "limesolid",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2921,7 +2985,8 @@
   "bg": "pblue",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2932,7 +2997,8 @@
   "formats": [
    "feed"
   ],
-  "statement": "Turn it down until people lean in."
+  "statement": "Turn it down until people lean in.",
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2950,7 +3016,8 @@
    "contrast": 1.3
   },
   "photo": "party-01",
-  "statement": "Nothing to prove. Everything to hear."
+  "statement": "Nothing to prove. Everything to hear.",
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2963,7 +3030,8 @@
    "story"
   ],
   "photo": "party-06",
-  "statement": "The real ones are in the back."
+  "statement": "The real ones are in the back.",
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2981,7 +3049,8 @@
    "contrast": 1.3
   },
   "photo": "party-04",
-  "statement": "Less, but louder."
+  "statement": "Less, but louder.",
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -2992,7 +3061,8 @@
   "formats": [
    "feed"
   ],
-  "statement": "Culture moves quietly."
+  "statement": "Culture moves quietly.",
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -3003,7 +3073,8 @@
   "formats": [
    "feed"
   ],
-  "statement": "A different kind of front row."
+  "statement": "A different kind of front row.",
+  "noteInline": "same"
  },
  {
   "group": "statements",
@@ -3014,7 +3085,8 @@
   "formats": [
    "feed"
   ],
-  "statement": "The best nights feel like nobody planned them."
+  "statement": "The best nights feel like nobody planned them.",
+  "noteInline": "same"
  },
  {
   "group": "fields",
@@ -3044,7 +3116,8 @@
   "photo": "party-02",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "fields",
@@ -3060,7 +3133,8 @@
   "formats": [
    "feed"
   ],
-  "statement": "Less, but louder."
+  "statement": "Less, but louder.",
+  "noteInline": "same"
  },
  {
   "group": "fields",
@@ -3076,7 +3150,8 @@
   "formats": [
    "feed"
   ],
-  "status": "SOLD OUT"
+  "status": "SOLD OUT",
+  "noteInline": "same"
  },
  {
   "group": "fields",
@@ -3106,7 +3181,8 @@
   "photo": "party-05",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "fields",
@@ -3136,7 +3212,8 @@
   "photo": "party-01",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "textures",
@@ -3147,7 +3224,8 @@
   "tex": "grain",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "textures",
@@ -3159,7 +3237,8 @@
   "tex": "scan",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "textures",
@@ -3171,7 +3250,8 @@
   "statement": "Turn it down until people lean in.",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "textures",
@@ -3213,7 +3293,8 @@
   "formats": [
    "feed"
   ],
-  "seed": 9
+  "seed": 9,
+  "noteInline": "same"
  },
  {
   "group": "maze-more",
@@ -3246,7 +3327,8 @@
   "formats": [
    "feed"
   ],
-  "seed": 15
+  "seed": 15,
+  "noteInline": "same"
  },
  {
   "group": "maze-more",
@@ -3277,7 +3359,8 @@
   "formats": [
    "landscape"
   ],
-  "seed": 27
+  "seed": 27,
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3288,7 +3371,8 @@
    "feed"
   ],
   "layout": "centre",
-  "statement": "Less, but louder."
+  "statement": "Less, but louder.",
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3298,7 +3382,8 @@
   "formats": [
    "feed"
   ],
-  "layout": "left"
+  "layout": "left",
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3309,7 +3394,8 @@
    "feed"
   ],
   "layout": "centre",
-  "status": "LAST TICKETS"
+  "status": "LAST TICKETS",
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3340,7 +3426,8 @@
    "feed"
   ],
   "layout": "quote",
-  "statement": "The best nights start quiet."
+  "statement": "The best nights start quiet.",
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3350,7 +3437,8 @@
   "formats": [
    "feed"
   ],
-  "layout": "center"
+  "layout": "center",
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3359,7 +3447,8 @@
   "bg": "ifog",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3379,7 +3468,8 @@
   "formats": [
    "feed"
   ],
-  "layout": "blocks"
+  "layout": "blocks",
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3388,7 +3478,8 @@
   "bg": "estreak",
   "formats": [
    "story"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "light-fields",
@@ -3404,7 +3495,8 @@
     "name": "RY X",
     "note": "(DJ)"
    }
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "prism-blue",
@@ -3414,7 +3506,8 @@
   "formats": [
    "feed"
   ],
-  "layout": "center"
+  "layout": "center",
+  "noteInline": "same"
  },
  {
   "group": "prism-blue",
@@ -3435,7 +3528,8 @@
    "feed"
   ],
   "layout": "centre",
-  "status": "ON SALE NOW"
+  "status": "ON SALE NOW",
+  "noteInline": "same"
  },
  {
   "group": "prism-blue",
@@ -3446,7 +3540,8 @@
    "feed"
   ],
   "layout": "centre",
-  "statement": "Culture moves quietly."
+  "statement": "Culture moves quietly.",
+  "noteInline": "same"
  },
  {
   "group": "prism-blue",
@@ -3466,7 +3561,8 @@
   "formats": [
    "feed"
   ],
-  "layout": "left"
+  "layout": "left",
+  "noteInline": "same"
  },
  {
   "group": "prism-blue",
@@ -3509,7 +3605,8 @@
   "formats": [
    "feed"
   ],
-  "layout": "left"
+  "layout": "left",
+  "noteInline": "same"
  },
  {
   "group": "textures-more",
@@ -3521,7 +3618,8 @@
    "feed"
   ],
   "layout": "centre",
-  "statement": "Less, but louder."
+  "statement": "Less, but louder.",
+  "noteInline": "same"
  },
  {
   "group": "textures-more",
@@ -3532,7 +3630,8 @@
   "formats": [
    "feed"
   ],
-  "photo": "party-04"
+  "photo": "party-04",
+  "noteInline": "same"
  },
  {
   "group": "textures-more",
@@ -3544,7 +3643,8 @@
    "feed"
   ],
   "layout": "centre",
-  "status": "DOORS OPEN"
+  "status": "DOORS OPEN",
+  "noteInline": "same"
  },
  {
   "group": "textures-more",
@@ -3571,7 +3671,8 @@
    {
     "name": "JAMIIE"
    }
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "textures-more",
@@ -3583,7 +3684,8 @@
    "feed"
   ],
   "layout": "quote",
-  "statement": "Turn it down until people lean in."
+  "statement": "Turn it down until people lean in.",
+  "noteInline": "same"
  },
  {
   "group": "maze-anywhere",
@@ -3593,7 +3695,8 @@
   "mazePal": "violet",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "maze-anywhere",
@@ -3605,7 +3708,8 @@
   "mazePal": "orange",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "maze-anywhere",
@@ -3621,7 +3725,8 @@
   ],
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "maze-anywhere",
@@ -3633,7 +3738,8 @@
   "statement": "See you in the maze.",
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce-bg",
@@ -3653,7 +3759,8 @@
   ],
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce-bg",
@@ -3668,7 +3775,8 @@
   ],
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce-bg",
@@ -3683,7 +3791,8 @@
   ],
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  },
  {
   "group": "announce-bg",
@@ -3698,6 +3807,7 @@
   ],
   "formats": [
    "feed"
-  ]
+  ],
+  "noteInline": "same"
  }
 ]

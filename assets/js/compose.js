@@ -6,7 +6,8 @@
 //                     dither, ASCII, pixel, scan lines…)
 //   shapes            vector layers: crosshairs, rings, vinyl, the ■, checker, blocks, pixel trail, beams, the giant ME, tickers…
 //   font              ABC Normal (default), 403 Quzie (THE MAZE's type) or mono
-//   anim              blur in, rise, wipe, type, flicker (CSS; tools/render-anim.mjs records them)
+//   anim              blur in, rise, mask up, slide, pop, zoom in, wipe, type, flicker, glitch, drift (built by hydrate.js;
+//                     loop, animSpeed, animStagger, animExit set the timing; tools/render-anim.mjs records them)
 // Text is adaptive: every group sits in a box (data-fit) and shrinks to fit, so one name or twenty both work.
 // Templates here: poster (22 compositions), timetable, tour, menu, release, slide (carousels for articles and cases).
 import { LOGO } from './logos.js';
@@ -28,7 +29,7 @@ export const CW = {
 };
 export const LABEL_STYLES = { block: 'Block', tight: 'Tight (no padding)', glow: 'Glow', stripe: 'Spectrum stripe', dots: 'Halftone dots', soft: 'Soft focus', outline: 'Outline', band: 'Band to the edge', none: 'No block' };
 export const FONTS = { normal: 'ABC Normal', quzie: '403 Quzie', 'quzie-c': '403 Quzie Condensed', 'quzie-w': '403 Quzie Wide', mono: 'Mono' };
-export const ANIMS = { none: 'Still', blur: 'Blur in', rise: 'Rise', wipe: 'Wipe', type: 'Type', flicker: 'Flicker', drift: 'Drift' };
+export const ANIMS = { none: 'Still', blur: 'Blur in', rise: 'Rise', mask: 'Mask up', slide: 'Slide', pop: 'Pop', zoom: 'Zoom in', wipe: 'Wipe', type: 'Type', flicker: 'Flicker', glitch: 'Glitch', drift: 'Drift' };
 export const SHAPES = {
   cross: 'Corner crosses', plus: 'Plus scatter', ticks: 'Edge ticks', corners: 'Corner brackets', grid: 'Dotted grid', rings: 'Rings',
   vinyl: 'Vinyl + crosshair', square: 'The ■', checker: 'Checker', blocks: 'Blocks', trail: 'Pixel trail', beam: 'Beams', mark: 'Giant ME',

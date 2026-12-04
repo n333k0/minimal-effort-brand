@@ -12,6 +12,7 @@ import http from 'http';
 import { execFileSync } from 'child_process';
 import { chromium } from 'playwright';
 import { BACKGROUNDS } from '../assets/js/templates.js';
+import { readSpecs } from './spec-file.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
@@ -38,7 +39,7 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const specs = [].concat(JSON.parse(fs.readFileSync(path.resolve(file), 'utf8')));
+const specs = await readSpecs(file);
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '');

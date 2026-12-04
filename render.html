@@ -24,7 +24,7 @@
   await Promise.all([document.fonts.ready, ...imgs]);
   await hydrate(out, { animate: mode.startsWith('anim') });
   if (mode.startsWith('anim')) { document.getAnimations().forEach(a => a.pause()); window.__fxTime?.(0); }
-  else document.getAnimations().forEach(a => { a.pause(); a.currentTime = 4000; });
+  else { const ab = out.querySelector('.ab'); document.getAnimations().forEach(a => { a.pause(); a.currentTime = ab?._hold ?? 4000; }); }   // every block fully in
   document.body.dataset.ready = '1';
 </script>
 </body>

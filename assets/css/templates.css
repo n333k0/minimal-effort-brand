@@ -17,31 +17,32 @@
 .ab.no-bg .bg, .ab.no-bg .dust, .ab.no-bg .shade { display: none; }
 .ab.no-bg .mz-field, .ab.no-bg .mz-grain { display: none; }   /* THE MAZE's own colour field; its blocks stay */
 .ab.no-bg { background: transparent !important; }
-.ab .dust { position: absolute; inset: 0; background: url(../tex/dust.jpg) center / cover; mix-blend-mode: screen; opacity: .5; pointer-events: none; }
+.ab .dust { position: absolute; inset: 0; background: url(../tex/dust.jpg) center / cover; mix-blend-mode: screen; opacity: calc(.5 * var(--texk, 1)); pointer-events: none; }
 /* textures (spec.tex): over the background, under the type */
-.ab .tex { position: absolute; inset: 0; pointer-events: none; }
-.ab .tex-grain { background: url(../tex/film-grain.jpg) center / cover; mix-blend-mode: overlay; opacity: .55; }
-.ab .tex-toner { background: url(../tex/toner.jpg) center / cover; mix-blend-mode: overlay; opacity: .5; }
-.ab .tex-burn { background: url(../tex/film-burn.jpg) center / cover; mix-blend-mode: screen; opacity: .6; }
-.ab .tex-paper { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .44 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: .55; }
+.ab .tex { position: absolute; inset: 0; pointer-events: none; opacity: var(--texk, 1); }
+.ab .tex.top { z-index: 50; } /* spec.texTop: over everything, type included */
+.ab .tex-grain { background: url(../tex/film-grain.jpg) center / cover; mix-blend-mode: overlay; opacity: calc(.55 * var(--texk, 1)); }
+.ab .tex-toner { background: url(../tex/toner.jpg) center / cover; mix-blend-mode: overlay; opacity: calc(.5 * var(--texk, 1)); }
+.ab .tex-burn { background: url(../tex/film-burn.jpg) center / cover; mix-blend-mode: screen; opacity: calc(.6 * var(--texk, 1)); }
+.ab .tex-paper { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .44 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: calc(.55 * var(--texk, 1)); }
 /* textures that darken (multiply) vanish on a dark post: there they flip to light specks and lighten instead */
-.ab.t-dark .tex-xerox, .ab.t-dark .tex-lines, .ab.t-dark .tex-stipple, .ab.t-dark .tex-dots, .ab.t-dark .tex-scan { filter: invert(1); mix-blend-mode: screen; opacity: .32; }
-.ab.t-dark .tex-vhs, .ab.t-dark .tex-fold, .ab.t-dark .tex-canvas, .ab.t-dark .tex-crt { mix-blend-mode: screen; opacity: .22; }
-.ab.t-dark .tex-fold { opacity: .5; }
+.ab.t-dark .tex-xerox, .ab.t-dark .tex-lines, .ab.t-dark .tex-stipple, .ab.t-dark .tex-dots, .ab.t-dark .tex-scan { filter: invert(1); mix-blend-mode: screen; opacity: calc(.32 * var(--texk, 1)); }
+.ab.t-dark .tex-vhs, .ab.t-dark .tex-fold, .ab.t-dark .tex-canvas, .ab.t-dark .tex-crt { mix-blend-mode: screen; opacity: calc(.22 * var(--texk, 1)); }
+.ab.t-dark .tex-fold { opacity: calc(.5 * var(--texk, 1)); }
 /* round 7: ten more textures (CSS / SVG, nothing to download) */
-.ab .tex-xerox { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2'  stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 0 0 0 -8.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: .6; }
-.ab .tex-riso { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'  stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.71 0 0 0 0 0.95 0 0 0 0 0.32 11 0 0 0 -6.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: screen; opacity: .5; }
+.ab .tex-xerox { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2'  stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 0 0 0 -8.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: calc(.6 * var(--texk, 1)); }
+.ab .tex-riso { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'  stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.71 0 0 0 0 0.95 0 0 0 0 0.32 11 0 0 0 -6.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: screen; opacity: calc(.5 * var(--texk, 1)); }
 .ab .tex-lines { background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, .28) 0 1.5px, transparent 1.5px 7px); mix-blend-mode: multiply; }
 .ab .tex-crt { background: repeating-linear-gradient(90deg, rgba(255, 40, 60, .16) 0 1px, rgba(60, 255, 120, .14) 1px 2px, rgba(60, 120, 255, .16) 2px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
-.ab .tex-vhs { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.002 .9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center / 100% 100%; mix-blend-mode: overlay; opacity: .7; }
+.ab .tex-vhs { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.002 .9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center / 100% 100%; mix-blend-mode: overlay; opacity: calc(.7 * var(--texk, 1)); }
 .ab .tex-grid { background: linear-gradient(rgba(245, 246, 252, .1) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, rgba(245, 246, 252, .1) 1px, transparent 1px) 0 0 / 36px 36px; mix-blend-mode: screen; }
 .ab .tex-fold { background: linear-gradient(90deg, transparent calc(33.3% - 14px), rgba(255, 255, 255, .16) calc(33.3% - 1px), rgba(0, 0, 0, .28) 33.3%, transparent calc(33.3% + 22px)), linear-gradient(90deg, transparent calc(66.6% - 14px), rgba(255, 255, 255, .14) calc(66.6% - 1px), rgba(0, 0, 0, .26) 66.6%, transparent calc(66.6% + 22px)), linear-gradient(0deg, transparent calc(50% - 14px), rgba(255, 255, 255, .14) calc(50% - 1px), rgba(0, 0, 0, .24) 50%, transparent calc(50% + 22px)); mix-blend-mode: overlay; }
-.ab .tex-scratch { opacity: .7 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.9 .004' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 18 0 0 0 -12.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center / 100% 100%; mix-blend-mode: screen; }
-.ab .tex-stipple { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1'  stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 0 0 0 -10.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: .55; }
+.ab .tex-scratch { opacity: calc(.7 * var(--texk, 1)) !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.9 .004' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 18 0 0 0 -12.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") center / 100% 100%; mix-blend-mode: screen; }
+.ab .tex-stipple { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1'  stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 16 0 0 0 -10.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: multiply; opacity: calc(.55 * var(--texk, 1)); }
 .ab .tex-canvas { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .07) 0 1px, rgba(0, 0, 0, .07) 1px 3px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .06) 0 1px, rgba(0, 0, 0, .08) 1px 3px); mix-blend-mode: overlay; }
 .ab .tex-scan { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 2px, transparent 2px 6px); mix-blend-mode: multiply; }
 .ab .tex-dots { background: radial-gradient(circle, rgba(0, 0, 0, .3) 1.6px, transparent 2.1px) 0 0 / 10px 10px; mix-blend-mode: multiply; }
-.ab .tex-noise { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; opacity: .35; }
+.ab .tex-noise { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; opacity: calc(.35 * var(--texk, 1)); }
 .ab.no-bg .tex { display: none; }
 
 /* type roles (px at 1080) */
@@ -141,7 +142,7 @@
 .ab .photo.win { overflow: hidden; }
 .ab .photo.win .stack { position: absolute; }
 .ab .lbx .x { vertical-align: 0; }
-.ab .lbx .nt { font-size: var(--nts, .38em); margin-left: .28em; letter-spacing: -0.01em; } /* a note beside the name, on its baseline */
+.ab .lbx .nt { display: inline-block; font-size: var(--nts, .38em); margin-left: .28em; letter-spacing: -0.01em; text-box: trim-both cap alphabetic; vertical-align: middle; } /* a note beside the name, lifted to the middle of its x-height (2026-12-04: it sat on the baseline and looked low) */
 /* ticket giveaway */
 .ab .ticket { position: absolute; display: grid; grid-template-columns: 1fr 150px; background: var(--label, #181D20); color: var(--ink);
   -webkit-mask: radial-gradient(circle 34px at 0 50%, transparent 33px, #000 34px) left / 51% 100% no-repeat, radial-gradient(circle 34px at 100% 50%, transparent 33px, #000 34px) right / 51% 100% no-repeat;
@@ -291,18 +292,8 @@
 .ab.x5 .st { display: flex; flex-direction: column; gap: .12em; }
 .ab.x5 .cap3 { position: absolute; display: flex; justify-content: space-between; align-items: flex-end; }
 
-/* animations: every block gets --i (hydrate.js); one 10 s loop that builds, holds and clears, so loops are seamless.
-   Rise fades (a clip that moves with the block left slivers of its colour behind); wipes keep a wide margin so letters
-   that hang outside their block are never cut. */
-.ab[data-anim] .pb, .ab[data-anim] .lbx, .ab[data-anim] .an, .ab[data-anim] .nb { animation: var(--an) 10s cubic-bezier(.16, 1, .3, 1) infinite both; animation-delay: calc(var(--i, 0) * 90ms); }
-.ab.an-blur { --an: anBlur; } .ab.an-rise { --an: anRise; } .ab.an-wipe { --an: anWipe; } .ab.an-type { --an: anType; } .ab.an-flicker { --an: anFlick; } .ab.an-drift { --an: anDrift; }
-@keyframes anBlur { 0% { filter: blur(26px); opacity: 0; } 12% { filter: blur(0); opacity: 1; } 90% { filter: blur(0); opacity: 1; } 100% { filter: blur(26px); opacity: 0; } }
-@keyframes anRise { 0% { transform: translateY(70%); opacity: 0; } 9% { transform: none; opacity: 1; } 92% { transform: none; opacity: 1; } 100% { transform: translateY(-45%); opacity: 0; } }
-@keyframes anWipe { 0% { clip-path: inset(-40% 100% -40% -40%); } 8% { clip-path: inset(-40% -40% -40% -40%); } 92% { clip-path: inset(-40% -40% -40% -40%); } 100% { clip-path: inset(-40% -40% -40% 100%); } }
-@keyframes anType { 0% { clip-path: inset(-40% 100% -40% -40%); } 14% { clip-path: inset(-40% -40% -40% -40%); } 93% { clip-path: inset(-40% -40% -40% -40%); } 100% { clip-path: inset(-40% 100% -40% -40%); } }
-@keyframes anFlick { 0%, 2%, 4% { opacity: 0; } 1%, 3%, 5%, 95% { opacity: 1; } 96%, 98% { opacity: 0; } 97% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes anDrift { 0% { transform: translateX(-4%); opacity: 0; } 10% { opacity: 1; } 50% { transform: translateX(2%); } 90% { opacity: 1; } 100% { transform: translateX(-4%); opacity: 0; } }
-.ab.an-type .pb, .ab.an-type .lbx { animation-timing-function: steps(14, end); }
+/* animations (spec.anim): built by hydrate.js with the Web Animations API, so the loop length, speed, stagger and exit
+   can be set per post (data-loop, data-speed, data-stagger, data-exit). Nothing to declare here. */
 
 .ab.x5 .clg2 { position: relative; }
 .ab.x5 .sqm { width: 1.3em; height: 1.3em; background: var(--b2); display: grid; place-items: center; color: #14141A; margin-bottom: -.1em; }

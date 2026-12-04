@@ -121,3 +121,30 @@ Image jobs (r2): upscale ryx 59519eb8-c024-418c-80ec-3d1938459e64 · upscale jam
 - Shader lab keeps its twelve looks but only on our marks (ME, MINIMAL EFFORT, MNML EFFRT, THE MAZE), no shapes.
 - Every THE MAZE example and the MAZE-field examples were re-rendered with the 2026-12-03 look, plus the MAZE mockup art.
 - The vector "Shapes" layers (compose.js SHAPES) are a different thing and stay.
+
+## Round 8: export everything, versions, motion, texture on top, a tidier panel (2026-12-04)
+Asked for: the whole harness in the repo; transparent video with the animations; more and better text animations with
+their timing and the loop length; every format; keep the PSD; drop "Copy agent request" / "Copy spec"; save versions and
+send copies; an export drop-down (full / transparent / loop length); DJ note "small under" first and default, "small beside"
+higher with no extra black under it; grain/texture over the type; a menu that folds.
+- **Motion** moved from CSS keyframes to the Web Animations API (`motion()` in hydrate.js, looks in `MOTION`): 11 looks
+  (new: Mask up, Slide, Pop, Zoom in, Glitch). Each block's animation lasts the whole loop, so seeking any time is exact
+  (exports set `currentTime = t × duration`). Timing per spec: `loop` (5–30 s), `animSpeed`, `animStagger` (squeezed to fit),
+  `animExit`. `ab._hold` = the moment everything is in: stills and PSDs are taken there.
+- **Exports** (builder Export menu): PNG, PNG transparent, MP4, transparent `.mov` (PNG frames in QuickTime, our own writer
+  in `xport.js`; checked: ffprobe png/rgba, 120 frames for a 5 s loop, alpha intact. macOS AVFoundation (QuickTime Player,
+  Final Cut) refuses PNG and Animation codecs, even ffmpeg's; ProRes 4444 opens with alpha, so `npm run prores` converts
+  the .mov or the sequence, and `render-anim --alpha` writes ProRes directly. A ProRes encoder in the browser would remove that step), PNG sequence zip, PSD, Layers ZIP, and
+  a set (sizes × files → one zip, folder per size, stored zip built from Blob parts). The CLI's `render-anim --alpha` writes
+  ProRes 4444 (`yuva444p10le`) with ffmpeg. Transparent exports leave out background, darkening and the top texture.
+- **Versions**: IndexedDB `versions` store; Save / ⌘S, My versions (open, duplicate, rename, delete, send a copy), copies are
+  a zip of `flyer.json` (`format: minimal-effort-flyer`) + `files/` + `preview.jpg`; import by button or drop. The album shows
+  My versions first. The CLI reads copies (`tools/spec-file.mjs`).
+- **DJ note**: builder default `noteInline: ''` (small, under). "Small beside" is centred on the capitals; `descent()` no longer
+  measures the note, so the black label keeps the same bottom padding as a name alone. Every example made before keeps
+  `'same'` (set in build-examples), so the guidelines look as published.
+- **Texture**: `texAmt` (strength of the background texture), `texTop` + `texTopAmt` (a second texture over the type).
+- **Panel**: groups fold (Template, Format, Words, Motion, Background open by default; remembered); background families are
+  drop-downs that open on the one in use; Motion has its own group; the help paragraph went.
+- **Repo**: `npm run fetch-media` pulls the git-ignored MP4s, zips and `minimal-effort_sources.zip` (logo masters, mockup
+  photos; no third-party references) from release v1.1. README rewritten as a setup-to-publish guide.

@@ -106,7 +106,14 @@ export const DEFAULT = {
   event: 'SECOND WIND', presenter: 'MNML EFFRT', partner: 'SBCTLR', presents: 'PRESENTS',
   title: 'Second Wind', date: 'Jan 2', time: '6pm to 3am',
   artists: [{ name: 'LEE BURRIDGE' }, { name: 'RY X', note: '(DJ)' }, { name: 'JAMIIE' }],
-  noteInline: 'same',  // RY X's billing (their team, 2026-11-19): RY X (DJ), every letter one size, colour and style
+  // artist notes: small, under the name by default (owner, 2026-12-04). RY X's team asked for RY X (DJ) at one size on
+  // 2026-11-19: the published Second Wind flyer and the guideline examples keep noteInline 'same' explicitly.
+  noteInline: '',
+  // motion (hydrate.js): the loop in seconds, build speed (× of each animation's own time), stagger between blocks (ms),
+  // and whether the type clears at the end of the loop (animExit false: it builds once and stays, for video overlays)
+  loop: 10, animSpeed: 1, animStagger: 90, animExit: true,
+  // textures: texAmt scales the texture under the type; texTop / texTopAmt put a second one over everything
+  texAmt: 1, texTop: '', texTopAmt: 1,
   venue: ['613 Imperial Street', 'Arts District Los Angeles', 'Day to Night'],
   status: 'SOLD OUT', cta: 'Get tickets', handle: '@MINIMALEFFORTLA', wrap: 'words',
   prize: 'Win 5 × VIP tickets', steps: ['Follow @minimaleffortla', 'Tag two friends', 'Share to your story'], deadline: 'Winners announced Dec 30',
@@ -631,7 +638,7 @@ export function render(spec, opts = {}) {
   const cls = ['ab', light ? 't-light' : 't-dark', labelOn ? 'labels' : '', s.template === 'highlight' ? 'hl' : '', s.template === 'maze' && s.bg !== 'maze' ? 'mz-blur' : '', opts.textOnly ? 'no-bg' : ''].join(' ');
   const style = `${+s.noteSize && s.noteInline && s.noteInline !== 'same' ? `--nts:${+s.noteSize}em;` : ''}--acc:${s.accent};--ink:${ink};--label:${label};--meta:${metaC};--logo:${logo};--m:${M}px;--oy:${+s.offsetY || 0}px;color:${ink}`;
   const an = s.anim && s.anim !== 'none' ? s.anim : '';
-  return `<div class="${cls}${an ? ' an-' + an : ''}" data-format="${s.format}" data-template="${s.template}"${an ? ` data-anim="${an}"` : ''}${xtra(s)} style="${style}">${b.html}<div class="layer">${onePhoto(s, RENDER[s.template](s))}${placedLogos(s)}</div></div>`;
+  return `<div class="${cls}${an ? ' an-' + an : ''}" data-format="${s.format}" data-template="${s.template}"${motion(s)}${xtra(s)} style="${style}">${b.html}<div class="layer">${onePhoto(s, RENDER[s.template](s))}${placedLogos(s)}</div>${topTex(s, opts)}</div>`;
 }
 
 // the photo once: when the background already is this photo (Photo, or Photo + effect on it), a template's own photo
@@ -644,7 +651,12 @@ function onePhoto(s, html) {
 // a texture over the background, under the type (spec.tex; the older dust: true = 'dust')
 export const TEXTURES = { '': 'None', dust: 'Dust', grain: 'Film grain', toner: 'Toner', burn: 'Film burn', paper: 'Paper', scan: 'Scan lines', dots: 'Halftone dots', noise: 'Noise',
   xerox: 'Photocopy', riso: 'Riso grain', lines: 'Line screen', crt: 'CRT', vhs: 'VHS', grid: 'Grid', fold: 'Paper folds', scratch: 'Scratches', stipple: 'Stipple', canvas: 'Canvas' };
-const texLayer = s => { const t = s.tex || (s.dust ? 'dust' : ''); return t && TEXTURES[t] ? `<div class="tex tex-${t}${t === 'dust' ? ' dust' : ''}"></div>` : ''; };
+const texK = v => (v === undefined || v === null || v === '' ? 1 : +v);
+const texLayer = s => { const t = s.tex || (s.dust ? 'dust' : ''); return t && TEXTURES[t] ? `<div class="tex tex-${t}${t === 'dust' ? ' dust' : ''}"${texK(s.texAmt) !== 1 ? ` style="--texk:${texK(s.texAmt)}"` : ''}></div>` : ''; };
+// grain / texture over everything, type included (spec.texTop): drawn last; a transparent export leaves it out
+const topTex = (s, opts) => s.texTop && TEXTURES[s.texTop] && !opts.textOnly ? `<div class="tex tex-${s.texTop}${s.texTop === 'dust' ? ' dust' : ''} top" style="--texk:${texK(s.texTopAmt)}"></div>` : '';
+// motion settings for hydrate.js (it builds the animations): loop length, speed, stagger, exit
+const motion = s => s.anim && s.anim !== 'none' ? ` data-anim="${s.anim}" data-loop="${+s.loop > 0 ? +s.loop : 10}" data-speed="${+s.animSpeed > 0 ? +s.animSpeed : 1}" data-stagger="${s.animStagger ?? 90}"${s.animExit === false ? ' data-exit="0"' : ''}` : '';
 // extra label on any template (hydrate.js draws it in the post's own label style): spec.extra = "A TO Z", extraPos = top | bottom | tl | tr | bl | br
 // extras = [{ t: "A TO Z", x, y, size: s|m|l|xl }]: free labels at x / y (the block's top-left, in post px), dragged in the builder
 const xtra = s => (String(s.extra ?? '').trim() ? ` data-extra="${esc(String(s.extra).trim())}" data-extra-pos="${esc(s.extraPos || 'top')}"` : '')
@@ -658,7 +670,7 @@ function renderExt(s, opts) {
   const vars = `${+s.noteSize && s.noteInline !== 'same' ? `--nts:${+s.noteSize}em;` : ''}--bgc:${c.bg};--fg:${fg};--blk:${c.blk};--btx:${c.btx};--acc:${c.acc};--shp:${s.shapeColor || c.shp};--b2:${c.b2};--a2:${s.accent2 || c.acc};--ink:${fg};--label:${c.blk};--meta:${fg};--logo:${logo};--m:${M}px;--oy:${+s.offsetY || 0}px;--sp:${SP};color:${fg}`;
   const ctx = { s, W, H, T: e.top, B: e.bottom, M, SP, zk, pk, photoSrc, logoRow, photos: PHOTOS };
   const cls = ['ab', 'x5', (b.tone === 'light' || s.bg === 'cw' && c.tone === 'light') ? 't-light' : 't-dark', 'ls-' + (s.ls || 'block'), 'ff-' + (s.font || 'normal'), s.anim && s.anim !== 'none' ? 'an-' + s.anim : '', opts.textOnly ? 'no-bg' : ''].join(' ');
-  return `<div class="${cls}" data-format="${s.format}" data-template="${s.template}" data-layout="${s.layout}"${s.anim && s.anim !== 'none' ? ` data-anim="${s.anim}"` : ''}${xtra(s)} style="${vars}">${b.html}<div class="layer">${drawShapes(s.shapes, s, ctx)}${onePhoto(s, compose(s, ctx))}${placedLogos(s)}</div></div>`;
+  return `<div class="${cls}" data-format="${s.format}" data-template="${s.template}" data-layout="${s.layout}"${motion(s)}${xtra(s)} style="${vars}">${b.html}<div class="layer">${drawShapes(s.shapes, s, ctx)}${onePhoto(s, compose(s, ctx))}${placedLogos(s)}</div>${topTex(s, opts)}</div>`;
 }
 
 export function preview(spec, boxW, opts = {}) {

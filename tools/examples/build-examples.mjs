@@ -125,7 +125,10 @@ const cells = f => f === 'landscape' ? 2 : 1;
 let bad = 0;
 for (const g of G) { const n = E.filter(e => e.group === g.id).reduce((a, e) => a + e.formats.reduce((b, f) => b + cells(f), 0), 0); if (n % 4) { console.error(`group ${g.id}: ${n} cells (not a multiple of 4)`); bad++; } else console.log(`${g.id}: ${n}`); }
 if (bad) process.exit(1);
-const out = E.map(({ _dupe, ...e }) => _dupe ? { ...e, name: e.name + '-story' } : e).map(e => Object.fromEntries(Object.entries(e).filter(([, v]) => v !== undefined)));
+// 2026-12-04: the builder's note style became "small, under" (''); every example drawn before that keeps the old billing,
+// RY X (DJ) in one size ('same'), so the guidelines look the same. Posters (EXT) always had their own default ('').
+const { EXT } = await import('../../assets/js/compose.js');
+const out = E.map(({ _dupe, ...e }) => _dupe ? { ...e, name: e.name + '-story' } : e).map(e => e.noteInline === undefined && !EXT[e.template] ? { ...e, noteInline: 'same' } : e).map(e => Object.fromEntries(Object.entries(e).filter(([, v]) => v !== undefined)));
 fs.writeFileSync(path.join(DIR, 'templates.json'), JSON.stringify(out, null, 1));
 fs.writeFileSync(path.join(DIR, 'groups.json'), JSON.stringify(G, null, 1));
 console.log(out.length, 'examples');

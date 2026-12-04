@@ -115,7 +115,10 @@ function bearings(el, c) {
 // how far the last line's letters drop below the baseline (p, g, y, j, q…). Blocks are trimmed to the baseline, so a
 // descender would hang out of its block; the block gets that much more room at the bottom, only when it has one.
 function descent(el, c) {
-  let txt = el.textContent.replace(/[ \t]+/g, ' ').trim().split('\n').pop().trim(); if (!txt) return 0;
+  // a small note beside the name (.nt, sup) is set at its own size and lifted, so it never reaches below the baseline:
+  // measure only the name's own letters (it used to measure "(DJ)" at the name's size and add ~14 px of black)
+  const own = [...el.childNodes].filter(n => !(n.nodeType === 1 && n.matches('.nt, sup'))).map(n => n.textContent).join('');
+  let txt = own.replace(/[ \t]+/g, ' ').trim().split('\n').pop().trim(); if (!txt) return 0;
   if (c.textTransform === 'uppercase') txt = txt.toUpperCase();
   mctx ||= document.createElement('canvas').getContext('2d');
   mctx.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
@@ -268,10 +271,61 @@ function extraLabels(root) {
   });
 }
 
+// ---- motion (spec.anim). Every text block builds in, holds and clears inside ONE loop of data-loop seconds, so a
+// recording of one loop is seamless. Blocks start one after another (data-stagger ms) and leave in the same order.
+// data-speed scales each animation's own build time (2 = twice as long); data-exit="0" keeps the type on screen to the
+// end (it builds once and stays: for a video overlay). The animations are Web Animations, so exports seek them:
+//   anim.currentTime = t * anim.effect.getTiming().duration   (t = 0..1 through the loop)
+// ab._hold is a moment when every block is fully in (stills and layers use it).
+const C = 'inset(-40% -40% -40% -40%)';
+export const MOTION = {
+  blur: { t: 1.2, from: { filter: 'blur(26px)', opacity: 0 }, to: { filter: 'blur(0px)', opacity: 1 }, out: { filter: 'blur(26px)', opacity: 0 } },
+  rise: { t: .9, from: { transform: 'translateY(70%)', opacity: 0 }, to: { transform: 'translateY(0%)', opacity: 1 }, out: { transform: 'translateY(-45%)', opacity: 0 } },
+  // each line slides up from behind its own edge (the clip moves against the slide, so the window stays put)
+  mask: { t: .8, from: { transform: 'translateY(105%)', clipPath: 'inset(-107% -12% 103% -12%)' }, to: { transform: 'translateY(0%)', clipPath: 'inset(-2% -12% -2% -12%)' }, out: { transform: 'translateY(-105%)', clipPath: 'inset(103% -12% -107% -12%)' } },
+  slide: { t: .8, from: { transform: 'translateX(-22%)', opacity: 0 }, to: { transform: 'translateX(0%)', opacity: 1 }, out: { transform: 'translateX(22%)', opacity: 0 } },
+  pop: { t: .7, ease: 'cubic-bezier(.34, 1.56, .64, 1)', from: { transform: 'scale(.55)', opacity: 0 }, to: { transform: 'scale(1)', opacity: 1 }, out: { transform: 'scale(.85)', opacity: 0 } },
+  zoom: { t: .9, from: { transform: 'scale(1.35)', filter: 'blur(12px)', opacity: 0 }, to: { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 }, out: { transform: 'scale(.92)', filter: 'blur(8px)', opacity: 0 } },
+  wipe: { t: .8, from: { clipPath: 'inset(-40% 100% -40% -40%)' }, to: { clipPath: C }, out: { clipPath: 'inset(-40% -40% -40% 100%)' } },
+  type: { t: 1.4, ease: 'steps(14, end)', easeOut: 'steps(14, end)', from: { clipPath: 'inset(-40% 100% -40% -40%)' }, to: { clipPath: C }, out: { clipPath: 'inset(-40% 100% -40% -40%)' } },
+  flicker: { t: .5, ease: 'step-end', easeOut: 'step-end', from: { opacity: 0 }, to: { opacity: 1 }, out: { opacity: 0 },
+    inSteps: [[.2, { opacity: 1 }], [.4, { opacity: 0 }], [.6, { opacity: 1 }], [.75, { opacity: 0 }]], outSteps: [[.3, { opacity: 0 }], [.5, { opacity: 1 }]] },
+  glitch: { t: .6, ease: 'step-end', easeOut: 'step-end', from: { transform: 'translateX(-6%) skewX(-10deg)', clipPath: 'inset(30% -40% 40% -40%)', opacity: 0 }, to: { transform: 'translateX(0%) skewX(0deg)', clipPath: C, opacity: 1 }, out: { transform: 'translateX(6%) skewX(10deg)', clipPath: 'inset(45% -40% 35% -40%)', opacity: 0 },
+    inSteps: [[.2, { transform: 'translateX(5%) skewX(6deg)', clipPath: 'inset(0% -40% 55% -40%)', opacity: 1 }], [.4, { transform: 'translateX(-3%) skewX(0deg)', clipPath: 'inset(50% -40% 0% -40%)', opacity: 1 }], [.6, { transform: 'translateX(2%) skewX(-4deg)', clipPath: C, opacity: .6 }], [.8, { transform: 'translateX(-1%) skewX(0deg)', clipPath: C, opacity: 1 }]],
+    outSteps: [[.35, { transform: 'translateX(-4%) skewX(-6deg)', clipPath: 'inset(0% -40% 50% -40%)', opacity: 1 }], [.65, { transform: 'translateX(3%) skewX(4deg)', clipPath: 'inset(40% -40% 0% -40%)', opacity: .7 }]] },
+  // drifts sideways while it holds
+  drift: { t: 1, from: { transform: 'translateX(-4%)', opacity: 0 }, to: { transform: 'translateX(-1%)', opacity: 1 }, hold: { transform: 'translateX(2%)', opacity: 1 }, out: { transform: 'translateX(4%)', opacity: 0 } },
+};
+function motion(ab) {
+  const M = MOTION[ab.dataset.anim]; if (!M || !ab.animate) return;
+  const blocks = [...ab.querySelectorAll('.pb, .lbx, .an, .nb')].filter(b => !b.parentElement.closest('.pb, .lbx, .an, .nb') && b.offsetParent !== null);
+  const n = blocks.length; if (!n) return;
+  const L = (+ab.dataset.loop || 10) * 1000, exit = ab.dataset.exit !== '0';
+  let I = Math.min(M.t * 1000 * (+ab.dataset.speed || 1), L * .4), O = exit ? Math.min(I * .8, L * .3) : 0;
+  let G = Math.max(0, +(ab.dataset.stagger ?? 90));
+  // everything must fit in the loop with a hold: squeeze the stagger first, then the build
+  const room = L - I - O - Math.min(1500, L * .25); if ((n - 1) * G > room) G = Math.max(0, room / Math.max(1, n - 1));
+  const lastIn = (n - 1) * G + I; ab._hold = Math.min(L - O - 1, lastIn + Math.max(150, (L - O - (n - 1) * G - lastIn) * .3));
+  ab._motion = blocks.map((b, i) => {
+    const s0 = i * G, s1 = s0 + I, o0 = exit ? L - O - (n - 1 - i) * G : L, o1 = o0 + O, f = x => Math.min(1, Math.max(0, x / L));
+    const k = [{ ...M.from, offset: 0 }];
+    if (s0 > 0) k.push({ ...M.from, offset: f(s0) });
+    k[k.length - 1].easing = M.ease || 'cubic-bezier(.16, 1, .3, 1)';
+    for (const [q, st] of M.inSteps || []) k.push({ ...st, offset: f(s0 + q * I), easing: M.ease || 'linear' });
+    k.push({ ...M.to, offset: f(s1), easing: M.hold ? 'linear' : 'ease' });
+    if (exit) {
+      k.push({ ...(M.hold || M.to), offset: f(o0), easing: M.easeOut || 'cubic-bezier(.7, 0, .84, 0)' });
+      for (const [q, st] of M.outSteps || []) k.push({ ...st, offset: f(o0 + q * O), easing: M.easeOut || 'linear' });
+      k.push({ ...M.out, offset: f(o1) }); if (o1 < L) k.push({ ...M.out, offset: 1 });
+    } else k.push({ ...(M.hold || M.to), offset: 1 });
+    return b.animate(k, { duration: L, iterations: Infinity, fill: 'both' });
+  });
+}
+
 export async function hydrate(root, { scale = 1, animate = true } = {}) {
   if (!root) return;
-  // blocks get an index for staggered animations
-  root.querySelectorAll('.ab[data-anim]').forEach(ab => [...ab.querySelectorAll('.pb, .lbx, .an')].forEach((b, i) => b.style.setProperty('--i', i)));
+  const abs = [...root.querySelectorAll('.ab'), ...(root.matches?.('.ab') ? [root] : [])];
+  abs.forEach(ab => { (ab._motion || []).forEach(a => a.cancel()); ab._motion = []; });   // measure with the type at rest
   // load the faces the artboards use before measuring (fonts.ready alone can resolve before a new face starts loading)
   if (document.fonts) { await Promise.all(["800 100px 'ABC Normal'", "500 20px 'IBM Plex Mono'", "100px '403 Quzie'", "100px '403 Quzie Condensed'", "100px '403 Quzie Wide'"].map(f => document.fonts.load(f).catch(() => 0))); await document.fonts.ready; }
   extraLabels(root);
@@ -281,6 +335,7 @@ export async function hydrate(root, { scale = 1, animate = true } = {}) {
   labelBoxes(root); fit(root); labelBoxes(root); // the side space follows the fitted size; a second pass settles it
   deepenForDescenders(root);
   opticalMargins(root); // after the fit: it measures where each line ends up (the shifts are in em, so later fits keep them)
+  abs.forEach(motion);
   const cvs = [...root.querySelectorAll('canvas[data-fx]')];
   await Promise.all(cvs.map(async c => {
     const o = JSON.parse(c.dataset.fx), src = await loadSource(c.dataset.src).catch(() => null); if (!src) return;
