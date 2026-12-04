@@ -110,3 +110,14 @@ Image jobs (r2): upscale ryx 59519eb8-c024-418c-80ec-3d1938459e64 · upscale jam
 - PSD: `ag-psd` 34.2.3 (MIT, bundled with esbuild to `assets/vendor/ag-psd.mjs`, writePsd only), layers cropped to their pixels, groups bottom to top, flat image as the composite. ZIP: `fflate` 0.8.3 (`assets/vendor/fflate.mjs`): the PSD, `layers/NN Group - Name.png` (full size, ASCII names), `_flat.png`, `READ ME.txt`, and `_background.mp4` when the background moves (`recordMp4({ bgOnly: true })`, the MP4 recorder is now a function). Text is pixels, not live type.
 - Checked: Second Wind lineup = 12 layers; stacked PNGs rebuild the flat image exactly (max diff 1/255); background MP4 10 s, 240 frames, no type. Timetable exact; THE MAZE 1.5 % of pixels off (≤25/255) because its paper grain sits over the blocks in the post and under them in the layers.
 - Ready-made: `second-wind_flyer_layers.zip` (feed / square / story / landscape) on release v1.1, linked from the home page next to the all-sizes ZIP.
+
+## Shader shapes removed, MAZE examples re-rendered (2026-12-04)
+- The owner doesn't like the Shader shape loops (Glass orb, Pixel bars, Grit arch, Chrome ring, Holo pill, Glitch bars, Melt blob,
+  Echo square, Neon rings, Wave bars, Ripple orb, Halftone orb, Chrome blob). They are gone from the builder, the guidelines grid, the
+  examples and the downloads. `RETIRED` in templates.js maps the old keys to a light field so old builder links still open.
+- Examples that sat on them moved to light fields (status, calendar, statements, the article end card); the "Shader loops · shapes"
+  group is gone. Renamed: calendar_big-chrome → calendar_big-streak, cover_glass → cover_prism-blue, cover_chrome → cover_lilac-streak,
+  cover_melt → cover_lime-vortex.
+- Shader lab keeps its twelve looks but only on our marks (ME, MINIMAL EFFORT, MNML EFFRT, THE MAZE), no shapes.
+- Every THE MAZE example and the MAZE-field examples were re-rendered with the 2026-12-03 look, plus the MAZE mockup art.
+- The vector "Shapes" layers (compose.js SHAPES) are a different thing and stay.

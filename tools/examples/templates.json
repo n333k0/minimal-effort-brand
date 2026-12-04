@@ -2381,7 +2381,7 @@
    "square"
   ],
   "cw": "midnight",
-  "bg": "glass",
+  "bg": "pblue",
   "page": "08 / 08"
  },
  {
@@ -2592,7 +2592,7 @@
   "template": "status",
   "layout": "bandhug",
   "status": "TICKETS LIVE",
-  "bg": "chrome",
+  "bg": "bstreak",
   "formats": [
    "feed"
   ]
@@ -2625,7 +2625,7 @@
   "template": "status",
   "layout": "top",
   "status": "LAST TICKETS",
-  "bg": "glass",
+  "bg": "pdeep",
   "formats": [
    "feed"
   ]
@@ -2661,7 +2661,7 @@
   "template": "status",
   "layout": "band",
   "status": "FINAL RELEASE",
-  "bg": "neon",
+  "bg": "lfog",
   "formats": [
    "story"
   ]
@@ -2707,7 +2707,7 @@
   "template": "status",
   "layout": "bandhug",
   "status": "TICKETS LIVE",
-  "bg": "holome",
+  "bg": "istreak",
   "formats": [
    "story"
   ]
@@ -2718,7 +2718,7 @@
   "template": "status",
   "layout": "left",
   "status": "ON SALE NOW",
-  "bg": "echo",
+  "bg": "bfog",
   "formats": [
    "story"
   ]
@@ -2810,10 +2810,10 @@
  },
  {
   "group": "calendar",
-  "name": "calendar_big-chrome",
+  "name": "calendar_big-streak",
   "template": "calendar",
   "layout": "big",
-  "bg": "chrome",
+  "bg": "pstreak",
   "formats": [
    "feed"
   ]
@@ -2915,10 +2915,10 @@
  },
  {
   "group": "statements",
-  "name": "cover_glass",
+  "name": "cover_prism-blue",
   "template": "cover",
   "layout": "centre",
-  "bg": "glass",
+  "bg": "pblue",
   "formats": [
    "feed"
   ]
@@ -2985,10 +2985,10 @@
  },
  {
   "group": "statements",
-  "name": "cover_chrome",
+  "name": "cover_lilac-streak",
   "template": "cover",
   "layout": "low",
-  "bg": "chrome",
+  "bg": "lstreak",
   "formats": [
    "feed"
   ],
@@ -2996,10 +2996,10 @@
  },
  {
   "group": "statements",
-  "name": "cover_melt",
+  "name": "cover_lime-vortex",
   "template": "cover",
   "layout": "top",
-  "bg": "melt",
+  "bg": "lvortex",
   "formats": [
    "feed"
   ],
@@ -3278,49 +3278,6 @@
    "landscape"
   ],
   "seed": 27
- },
- {
-  "group": "shape-loops",
-  "name": "loop_chrome-ring",
-  "template": "cover",
-  "layout": "centre",
-  "bg": "chrome",
-  "statement": "A different kind of front row.",
-  "formats": [
-   "feed"
-  ]
- },
- {
-  "group": "shape-loops",
-  "name": "loop_neon-rings",
-  "template": "status",
-  "layout": "low",
-  "status": "PRESALE LIVE",
-  "bg": "neon",
-  "formats": [
-   "feed"
-  ]
- },
- {
-  "group": "shape-loops",
-  "name": "loop_holo-pill",
-  "template": "lineup",
-  "layout": "center",
-  "bg": "holome",
-  "formats": [
-   "feed"
-  ]
- },
- {
-  "group": "shape-loops",
-  "name": "loop_melt-blob",
-  "template": "status",
-  "layout": "centre",
-  "status": "LAST TICKETS",
-  "bg": "melt",
-  "formats": [
-   "feed"
-  ]
  },
  {
   "group": "light-fields",

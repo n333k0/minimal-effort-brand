@@ -85,7 +85,7 @@ prompt: "Seamless looping ambient background… very slow, smooth, calm motion. 
 no cuts. No text, no objects, no people. The last frame returns exactly to the first frame." Then check the seam (first vs
 last frame PSNR ≥ 30 dB; if lower, crossfade the last second into the first), and export `assets/video/<id>.mp4` (810×1080),
 `assets/video/<id>.jpg` (first frame) and `downloads/backgrounds/minimal-effort_loop_<id>_master-1440x1920.mp4`.
-Shader loops instead come from `assets/js/shaders.js`: `node tools/render-shaders.mjs glass,pixel,grit` (free, local). Light fields (streaks, prism blues, fog, vortex, glitch, grain — no shapes) come from `assets/js/fields.js`: `node tools/render-fields.mjs [prism-blue,…]`. Register a loop in `BACKGROUNDS` (templates.js) with its family (Chrome, Prism, Film, Brand light or Shader); the renderer picks it up from there. A new loop must look like it belongs to one of those families. Paid generation needs the owner's go-ahead.
+The Shader shape loops (glass orb, chrome ring, …) were removed on 2026-12-04 at the owner's request: don't bring shapes back as backgrounds (old keys map to light fields via `RETIRED` in templates.js). Light fields (streaks, prism blues, fog, vortex, glitch, grain — no shapes) come from `assets/js/fields.js`: `node tools/render-fields.mjs [prism-blue,…]`. Register a loop in `BACKGROUNDS` (templates.js) with its family (Chrome, Prism, Film, Brand light or a light-field family); the renderer picks it up from there. A new loop must look like it belongs to one of those families. Paid generation needs the owner's go-ahead.
 
 ## Brand rules you must not break
 - Type: ABC Normal Heavy for display (tracked in), IBM Plex Mono uppercase for labels, Manrope for long text. Never anything else.

@@ -97,7 +97,7 @@
  {
   "id": "statements",
   "title": "Statements",
-  "note": "Type-led posts on every kind of background: loops, shaders, solids, photo effects. Five compositions: low, centred, top, quote, split photo. The ME takes the colour that reads, never boxed."
+  "note": "Type-led posts on every kind of background: loops, light fields, solids, photo effects. Five compositions: low, centred, top, quote, split photo. The ME takes the colour that reads, never boxed."
  },
  {
   "id": "fields",
@@ -113,11 +113,6 @@
   "id": "maze-more",
   "title": "THE MAZE · on loops and photos",
   "note": "Pick any background loop or photo and it becomes the MAZE field, mapped to the palette (a loop keeps moving). Story and landscape covers keep the logo clear of the type."
- },
- {
-  "id": "shape-loops",
-  "title": "Shader loops · shapes",
-  "note": "The WebGL loops now light simple shapes (ring, pill, rings, blob) instead of a big logo, so the flyer's own logo stays the only one."
  },
  {
   "id": "light-fields",

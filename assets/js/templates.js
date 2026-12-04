@@ -10,8 +10,8 @@ export { CW, POSTER, LABEL_STYLES, FONTS, ANIMS, SHAPES };
 export const FORMATS = { feed: [1080, 1350], story: [1080, 1920], square: [1080, 1080], landscape: [1920, 1080], billboard: [2636, 1080] };  // billboard: 2.44:1, THE MAZE only
 
 // Backgrounds — one family, "liquid light": CHROME (liquid iridescent forms), PRISM (spectrum light), FILM (analog leaks),
-// BRAND LIGHT (Lilac, Lime, the two together) and SHADER (the ME drawn by WebGL: glass, pixel, grit). All loops are 10 s and end
-// on their first frame. Plus textures, solids, photo, custom.
+// BRAND LIGHT (Lilac, Lime, the two together) and the light fields. All loops are 10 s and end on their first frame.
+// The SHADER shape loops (glass orb, chrome ring...) were removed 2026-12-04; RETIRED maps their old keys to a light field. Plus textures, solids, photo, custom.
 const V = (id, label, family, tone = 'dark') => ({ label, family, tone, video: `assets/video/${id}.mp4`, still: `assets/video/${id}.jpg`, loop: id });
 export const BACKGROUNDS = {
   waves: V('bg01-waves', 'Waves', 'Chrome'), bluewaves: V('bg03-bluewaves', 'Blue waves', 'Chrome'), bubbles: V('bg07-chrome-bubbles', 'Bubbles', 'Chrome'),
@@ -27,10 +27,6 @@ export const BACKGROUNDS = {
   lvortex: V('bg36-field-lime-vortex', 'Lime vortex', 'Fog + vortex', 'light'), pfog: V('bg38-field-peach-fog', 'Peach fog', 'Fog + vortex', 'light'), lfog: V('bg39-field-lilac-fog', 'Lilac fog', 'Fog + vortex'),
   ifog: V('bg41-field-ice-fog', 'Ice fog', 'Fog + vortex', 'light'),
   dglitch: V('bg42-field-data-glitch', 'Data glitch', 'Glitch + grain'), mglitch: V('bg46-field-mono-glitch', 'Mono glitch', 'Glitch + grain'), lgrain: V('bg44-field-lilac-grain', 'Lilac grain', 'Glitch + grain'), egrain: V('bg47-field-ember-grain', 'Ember grain', 'Glitch + grain'),
-  glass: V('bg15-shader-glass', 'Glass orb', 'Shader'), pixel: V('bg16-shader-pixel', 'Pixel bars', 'Shader'), grit: V('bg17-shader-grit', 'Grit arch', 'Shader'),
-  chrome: V('bg18-shader-chrome', 'Chrome ring', 'Shader'), holome: V('bg19-shader-holo', 'Holo pill', 'Shader', 'light'), glitch: V('bg20-shader-glitch', 'Glitch bars', 'Shader'), melt: V('bg21-shader-melt', 'Melt blob', 'Shader', 'light'),
-  echo: V('bg22-shader-echo', 'Echo square', 'Shader'), neon: V('bg23-shader-neon', 'Neon rings', 'Shader'), wave: V('bg24-shader-wave', 'Wave bars', 'Shader', 'light'), ripple: V('bg25-shader-ripple', 'Ripple orb', 'Shader'),
-  halftone: V('bg26-shader-halftone', 'Halftone orb', 'Shader'), chromemaze: V('bg27-shader-chrome-maze', 'Chrome blob', 'Shader', 'light'),
   dust: { label: 'Dust', family: 'Texture', still: 'assets/tex/dust.jpg', tone: 'dark' },
   toner: { label: 'Toner', family: 'Texture', still: 'assets/tex/toner.jpg', tone: 'dark' },
   midnight: { label: 'Midnight', family: 'Solid', color: '#14141A', tone: 'dark' },
@@ -42,6 +38,8 @@ export const BACKGROUNDS = {
   cw: { label: 'Colourway', family: 'Solid', cw: true, tone: 'dark' },
   custom: { label: 'Upload', family: 'Upload', custom: true, tone: 'dark' },
 };
+
+export const RETIRED = { glass: 'pblue', pixel: 'bglitch', grit: 'egrain', chrome: 'bstreak', holome: 'istreak', glitch: 'dglitch', melt: 'lvortex', echo: 'bfog', neon: 'lfog', wave: 'lstreak', ripple: 'pdeep', halftone: 'mglitch', chromemaze: 'ifog' };
 
 export const PHOTOS = {
   'lee-burridge-1': 'assets/img/lee-burridge-1.jpg', 'lee-burridge-2': 'assets/img/lee-burridge-2.jpg', 'lee-burridge-3': 'assets/img/lee-burridge-3.jpg',
@@ -588,6 +586,7 @@ const isLight = c => { const h = String(c || '').replace('#', ''); if (h.length 
 // spec leaves out. The builder loads links through this, so a flyer opened from the guidelines looks the same there.
 export function resolve(spec) {
   const s = { ...DEFAULT, ...spec };
+  if (RETIRED[s.bg]) s.bg = RETIRED[s.bg];
   if (!TEMPLATES[s.template]) s.template = 'lineup';
   const T = TEMPLATES[s.template];
   if (!T.formats.includes(s.format)) s.format = T.formats[0];
