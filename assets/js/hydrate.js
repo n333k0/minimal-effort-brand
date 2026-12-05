@@ -13,9 +13,18 @@ function tick(now) {
   raf = requestAnimationFrame(tick);
   if (frozen || now - last < 90) return; last = now;
   const t = (now % LOOP) / LOOP;
-  for (const c of live) { if (!c.isConnected) { live.delete(c); continue; } if (c._vis === false) continue; try { drawFx(c, c._src, c._o, t); } catch (e) { } }
+  for (const c of live) {
+    const v = c._src?.tagName === 'VIDEO' ? c._src : null;
+    // an effect's source video plays only while its canvas is on screen; a canvas taken off the page lets its video go
+    if (!c.isConnected) { live.delete(c); io?.unobserve(c); if (v && !shared(v)) { v.pause(); v.removeAttribute('src'); v.load(); } continue; }
+    if (c._vis === false) { if (v && !v.paused && !shared(v)) { v.pause(); v._offscreen = 1; } continue; }
+    if (v?._offscreen) { v._offscreen = 0; v.play?.().catch(() => { }); }   // only what this loop paused (the builder pauses to scrub)
+    try { drawFx(c, c._src, c._o, t); } catch (e) { }
+  }
   if (!live.size) { cancelAnimationFrame(raf); raf = 0; }
 }
+// a source video drawn by more than one live canvas (the same upload twice) stays with the ones still showing
+const shared = v => [...live].some(c => c._src === v && c.isConnected && c._vis !== false);
 if (typeof window !== 'undefined') window.__fxTime = t => { frozen = true; for (const c of live) if (c.isConnected) drawFx(c, c._src, c._o, t); };
 // Frame stepping for exports: seek a video to a time (wrapping on its length) and wait until that frame is ready.
 export function seekTo(v, sec) {

@@ -109,6 +109,7 @@ The Shader shape loops (glass orb, chrome ring, …) were removed on 2026-12-04 
 - `builder.html` — template builder. `render.html` — render surface used by the CLI.
 - `assets/js/templates.js` — the template engine (single source of truth). `assets/css/templates.css` — template styles.
 - `assets/js/compose.js` — round-5 compositions (poster, timetable, tour, menu, release, slide), colourways, shapes. `assets/js/fx.js` — the background lab (effects). `assets/js/hydrate.js` — fits the adaptive text and draws effects after render.
+- `assets/js/live.js` — keeps the guidelines page light on phones: videos load and play only on screen, far-away flyers are taken down and redrawn. Any new `<video>` on the page goes through it (use `data-src`, no `autoplay`); previews use `preview(spec, w, { lazy: true })`.
 - `assets/js/xport.js` — the builder's file writers: transparent `.mov` (PNG frames), stored zip, unzip. `tools/spec-file.mjs` — reads a spec or a builder copy for the renderers. `tools/fetch-media.mjs` — downloads the git-ignored MP4s, zips and source files from the release (`npm run fetch-media`).
 - `tools/render.mjs` — PNG/MP4 renderer. `tools/render-anim.mjs` — MP4 for animated type and moving effects. `tools/render-shaders.mjs` — shader loops. `tools/build-mockups5.py` — street / party mockups. `tools/build-logos.mjs`, `tools/build-kit.mjs` — rebuild downloads. `tools/examples/*.json` — example specs.
 - `downloads/` — every asset, also zipped.

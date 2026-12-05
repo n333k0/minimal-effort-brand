@@ -148,3 +148,13 @@ higher with no extra black under it; grain/texture over the type; a menu that fo
   drop-downs that open on the one in use; Motion has its own group; the help paragraph went.
 - **Repo**: `npm run fetch-media` pulls the git-ignored MP4s, zips and `minimal-effort_sources.zip` (logo masters, mockup
   photos; no third-party references) from release v1.1. README rewritten as a setup-to-publish guide.
+
+## Phone performance: only what's on screen moves (2026-12-04)
+Phones crashed on the guidelines: on load all 40 videos downloaded (54 MB of 104 MB; `autoplay` overrides `preload=none`),
+and after a scroll-through 86 videos held decoders, 203 live flyers and 63 effect canvases stayed in memory (47k nodes).
+`assets/js/live.js` now runs the page: videos carry their poster and a `data-src`, load once on screen for a moment, play
+in view (4 at once on phones, 10 on desktop) and are unloaded far away; flyers pause their animations off screen and are
+taken down beyond ~2 screens (height kept) and redrawn on the way back; effect source videos pause off screen and are let
+go with their canvas (hydrate.js). `preview(spec, w, { lazy: true })` writes lazy videos; the builder and renderers don't.
+Measured at iPhone 13 size: load 104 → 20 MB, 1 video loaded instead of 40; full scroll 166 → 51 MB, 2 loaded videos
+instead of 86, 40 live flyers instead of 203, 5 canvases instead of 63. Every animation and loop still runs when in view.

@@ -1,8 +1,9 @@
 // Minimal Effort guidelines v2: builds the data-driven sections (technical labels, icons, compositions, loops, templates,
 // highlights, feed) from templates.js and tools/examples/templates.json. Template previews carry data-tpl, which
 // site.js draws (and redraws on resize). Every block checks that its container exists, so other pages can import this.
-import { preview, icon, ICONS, LAYOUTS, BACKGROUNDS, LOGO } from './templates.js?v=20261204b';
-import { hydrate } from './hydrate.js?v=20261204b';
+import { preview, icon, ICONS, LAYOUTS, BACKGROUNDS, LOGO } from './templates.js?v=20261204c';
+import { hydrate } from './hydrate.js?v=20261204c';
+import { board, watchVideos } from './live.js?v=20261204c';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const attr = o => JSON.stringify(o).replace(/'/g, '&#39;');
@@ -52,12 +53,12 @@ if (lives.length) fetch('assets/mock/screens.json').then(r => r.json()).then(S =
   const d = S[el.dataset.screen]; if (!d) return;
   const pos = `left:${d.left}%;top:${d.top}%;width:${d.width}%;height:${d.height}%;-webkit-mask-image:url(${d.mask});mask-image:url(${d.mask})`;
   const word = LOGO.wordmark || '';
-  const inner = d.video ? `<video src="${d.video}" muted loop playsinline autoplay preload="none"></video>`
+  const inner = d.video ? `<video data-src="${d.video}" muted loop playsinline preload="none"></video>`
     : d.ticker ? `<div class="mk-tick"><div>${`<span class="w">${word}</span>`.repeat(8)}</div></div>`
     : d.slides ? d.slides.map((s, i) => `<img src="${s}" alt="" style="animation-delay:${i * 3}s">`).join('') : '';
   el.style.aspectRatio = d.aspect;
   el.innerHTML = `<img class="mk-base lb-open" src="${d.img}" alt=""><div class="mk-scr${d.slides ? ' slides' : ''}" style="${pos}">${inner}</div>`;
-  el.querySelectorAll('video').forEach(v => new IntersectionObserver(es => es[0].isIntersecting ? v.play().catch(() => { }) : v.pause()).observe(v));
+  watchVideos(el);
 })).catch(() => { });
 
 /* ---------------- the grid on eight compositions */
@@ -79,8 +80,9 @@ if (loops) {
   const NOTE = { Chrome: 'Liquid, iridescent forms', Prism: 'Spectrum light', Film: 'Analog leaks and holo film', 'Brand light': 'Lime and Lilac, for light posts', Shader: 'Glass, chrome and light drawn live by WebGL on simple shapes (orb, ring, bars, arch). Make your own in the shader lab below' };
   loops.innerHTML = Object.entries(fams).map(([f, list]) => `<p class="fam-h">${f} · ${NOTE[f] || ''}</p><div class="g" style="--c:${Math.min(5, Math.max(3, list.length))}">${list.map(([k, b]) => {
     const id = b.loop, base = `downloads/backgrounds/minimal-effort_loop_${id}`;
-    return `<div class="card flush"><video src="${b.video}" poster="${b.still}" muted loop playsinline autoplay preload="none" style="aspect-ratio:4/5;object-fit:cover;width:100%;display:block"></video><div class="cap"><span class="lab">${b.label}</span><span style="display:flex;gap:6px;flex-wrap:wrap"><a class="dl" href="${mp4(base + '_feed-1080x1350.mp4')}" download>Feed</a><a class="dl" href="${mp4(base + '_story-1080x1920.mp4')}" download>Story</a><a class="dl" href="${mp4(base + '_master-1440x1920.mp4')}" download>2K</a></span></div></div>`;
+    return `<div class="card flush"><video data-src="${b.video}" poster="${b.still}" muted loop playsinline preload="none" style="aspect-ratio:4/5;object-fit:cover;width:100%;display:block"></video><div class="cap"><span class="lab">${b.label}</span><span style="display:flex;gap:6px;flex-wrap:wrap"><a class="dl" href="${mp4(base + '_feed-1080x1350.mp4')}" download>Feed</a><a class="dl" href="${mp4(base + '_story-1080x1920.mp4')}" download>Story</a><a class="dl" href="${mp4(base + '_master-1440x1920.mp4')}" download>2K</a></span></div></div>`;
   }).join('')}</div>`).join('');
+  watchVideos(loops);
 }
 
 /* ---------------- social templates, from the example specs (tools/examples/build-examples.mjs writes both files) */
@@ -175,7 +177,7 @@ const PRINT = new URLSearchParams(location.search).has('print');
 const near = el => { if (PRINT) return true; const r = (el.closest('.phone') || el).getBoundingClientRect(); return r.bottom > -1200 && r.top < innerHeight + 1200; };
 function draw() {
   $$('[data-hl]').forEach(el => { const w = el.clientWidth; if (w && el._w !== w) { el._w = w; crop(el, JSON.parse(el.dataset.hl), w); } });
-  $$('[data-f]').forEach(el => { const w = el.clientWidth || el.parentElement?.clientWidth; if (!w || el._w === w || !near(el)) return; el._w = w; el.innerHTML = preview(JSON.parse(el.dataset.f), w); hydrate(el, { scale: Math.min(1, w / 540) }); });
+  $$('[data-f]').forEach(el => { const w = el.clientWidth || el.parentElement?.clientWidth; if (!w || el._w === w || !near(el)) return; el._w = w; el.innerHTML = preview(JSON.parse(el.dataset.f), w, { lazy: !PRINT }); watchVideos(el); hydrate(el, { scale: Math.min(1, w / 540) }).then(() => { if (!PRINT) board(el); }); });
   $$('[data-mini]').forEach(el => { if (!el._w) { el._w = 1; crop(el, JSON.parse(el.dataset.mini), 58); el.firstChild.style.position = 'relative'; } });
 }
 draw();

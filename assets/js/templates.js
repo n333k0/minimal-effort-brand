@@ -198,15 +198,16 @@ function mazeBg(s) {
   const src = s.bg === 'custom' && s.bgSrc ? s.bgSrc : photoSrc(s.mazePhoto || s.photo || 'party-05');
   return { html: `<div class="bg" style="background:${P.base}"><div class="mz"><canvas class="fxc mz-field" data-fx='${fxo}' data-src="${esc(src)}" data-w="${W}" data-h="${H}" width="${W}" height="${H}" style="background:${P.base}"></canvas><svg class="mz-blocks" shape-rendering="crispEdges" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${rects}</svg><div class="mz-grain"></div></div></div>${texLayer(s)}`, tone: P.ink ? 'light' : 'dark' };
 }
-function background(s, { forExport } = {}) {
+function background(s, { forExport, lazy } = {}) {
+  const vid = (src, poster) => lazy ? `<video data-src="${src}"${poster ? ` poster="${poster}"` : ''} muted loop playsinline preload="none"></video>` : `<video src="${src}"${poster ? ` poster="${poster}"` : ''} autoplay muted loop playsinline></video>`;
   if (s.bg === 'maze') return mazeBg(s);
   const b = BACKGROUNDS[s.bg] || BACKGROUNDS.midnight;
   let inner = '';
   if (b.photo) inner = `<img src="${photoSrc(s.photo)}" alt="">`;
-  else if (b.custom) inner = s.bgType === 'video' && !forExport ? `<video src="${s.bgSrc}" autoplay muted loop playsinline></video>` : (s.bgStill || s.bgSrc ? `<img src="${s.bgStill || s.bgSrc}" alt="">` : '');
+  else if (b.custom) inner = s.bgType === 'video' && !forExport ? vid(s.bgSrc) : (s.bgStill || s.bgSrc ? `<img src="${s.bgStill || s.bgSrc}" alt="">` : '');
   else if (b.fx) { const [W, H] = FORMATS[s.format]; const src = s.fxSrc || photoSrc(s.photo); inner = `<canvas class="fxc" data-fx='${JSON.stringify(s.fx || { mode: 'gradmap' }).replace(/'/g, '&#39;')}' data-src="${src}" data-w="${W}" data-h="${H}" width="${W}" height="${H}"></canvas>`; }
   else if (b.cw) inner = '';
-  else if (b.video && !forExport) inner = `<video src="${b.video}" poster="${b.still}" autoplay muted loop playsinline></video>`;
+  else if (b.video && !forExport) inner = vid(b.video, b.still);
   else if (b.still) inner = `<img src="${b.still}" alt="">`;
   const sh = +s.shade || 0;
   const shade = sh ? `<div class="shade" style="background:linear-gradient(180deg,rgba(10,10,14,${sh}),rgba(10,10,14,${sh * .45}) 45%,rgba(10,10,14,${sh}))"></div>` : '';

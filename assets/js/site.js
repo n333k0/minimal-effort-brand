@@ -1,9 +1,10 @@
 // Minimal Effort brand guidelines — page logic. Effects after RASA World v9: goo headlines that melt as they arrive and
 // while scrolling fast, a lime smoke trail over the hero, a pill header. Template previews are drawn live by templates.js.
 // Without JS the page is the plain layout in site.css (template previews then fall back to their PNG <noscript> images).
-import { preview } from './templates.js?v=20261204b';
-import { hydrate } from './hydrate.js?v=20261204b';
-import './sections.js?v=20261204b';
+import { preview } from './templates.js?v=20261204c';
+import { hydrate } from './hydrate.js?v=20261204c';
+import './sections.js?v=20261204c';
+import { board, watchVideo, watchVideos } from './live.js?v=20261204c';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const printing = new URLSearchParams(location.search).has('print');
@@ -13,18 +14,18 @@ const o3 = t => 1 - (1 - t) ** 3;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* ------------------------------------------------ template previews (data-tpl='{"template":...}') */
-// drawn lazily: only previews near the viewport, and their videos pause when they leave it (the page has ~250 previews)
+// drawn lazily: only previews near the viewport; live.js pauses them off screen and takes them down far away (the page
+// has ~250 previews), then they are drawn again here when they come back near
 const near = el => { const r = el.getBoundingClientRect(); return printing || (r.bottom > -900 && r.top < innerHeight + 900); };
 function drawPreviews() {
   $$('[data-tpl]').forEach(el => {
     const w = Math.round(el.clientWidth); if (!w || el._w === w || !near(el)) return; el._w = w;
     let spec = {}; try { spec = JSON.parse(el.dataset.tpl); } catch (e) { }
-    el.innerHTML = preview(spec, w, { forExport: printing || el.hasAttribute('data-still') });
-    hydrate(el, { scale: Math.min(1, w / 540), animate: !printing });
-    el.querySelectorAll('video').forEach(v => vio.observe(v));
+    el.innerHTML = preview(spec, w, { forExport: printing || el.hasAttribute('data-still'), lazy: !printing });
+    watchVideos(el);
+    hydrate(el, { scale: Math.min(1, w / 540), animate: !printing }).then(() => { if (!printing) board(el); });
   });
 }
-const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play?.().catch(() => { }); else e.target.pause?.(); }), { rootMargin: '200px' });
 let dq = 0; addEventListener('scroll', () => { if (!dq) { dq = 1; requestAnimationFrame(() => { dq = 0; drawPreviews(); }); } }, { passive: true });
 drawPreviews();
 let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { $$('[data-tpl]').forEach(e => e._w = 0); drawPreviews(); }, 120); });
@@ -56,7 +57,7 @@ async function buildSeq() {
   const get = f => fetch(`assets/logo/${f}.svg`).then(r => r.text()).then(x => x.replace(/<title>.*?<\/title>/, '')).catch(() => '');
   const [w2, w3] = await Promise.all([get('wordmark'), get('me-mark')]);
   const m2 = $('.lg3 .m2', seq), m3 = $('.lg3 .m3', seq); if (m2) m2.innerHTML = w2; if (m3) m3.innerHTML = w3;
-  cond.innerHTML = part(0, SQ.mnmlEnd) + `<span class="gap a"></span><span class="sq"><video src="assets/video/bg07-chrome-bubbles.mp4" poster="assets/video/bg07-chrome-bubbles.jpg" autoplay muted loop playsinline></video></span><span class="gap b"></span>` + part(SQ.effrt0, SQ.effrtW);
+  cond.innerHTML = part(0, SQ.mnmlEnd) + `<span class="gap a"></span><span class="sq"><video data-src="assets/video/bg07-chrome-bubbles.mp4" poster="assets/video/bg07-chrome-bubbles.jpg" muted loop playsinline></video></span><span class="gap b"></span>` + part(SQ.effrt0, SQ.effrtW);
 }
 buildSeq();
 const segp = (t, a, b) => clamp((t - a) / (b - a));
@@ -109,8 +110,8 @@ addEventListener('keydown', e => e.key === 'Escape' && lbox.classList.remove('on
 
 /* ------------------------------------------------ videos play only while on screen */
 if ('IntersectionObserver' in window) {
-  const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play?.().catch(() => { }); } else v.pause?.(); }), { rootMargin: '200px' });
-  const watch = () => $$('video').forEach(v => { if (!v._w) { v._w = 1; v.muted = true; vo.observe(v); } });
+  // live.js: load near the screen, play in view (a few at a time on phones), unload far away
+  const watch = () => $$('video').forEach(watchVideo);
   watch(); new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
 }
 
