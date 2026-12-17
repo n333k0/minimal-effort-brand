@@ -158,3 +158,10 @@ taken down beyond ~2 screens (height kept) and redrawn on the way back; effect s
 go with their canvas (hydrate.js). `preview(spec, w, { lazy: true })` writes lazy videos; the builder and renderers don't.
 Measured at iPhone 13 size: load 104 → 20 MB, 1 video loaded instead of 40; full scroll 166 → 51 MB, 2 loaded videos
 instead of 86, 40 live flyers instead of 203, 5 canvases instead of 63. Every animation and loop still runs when in view.
+
+## 2026-12-16 — client note: "free position (alt-drag) doesn't work"
+Alt-drag itself worked, but a label set to "Free position" in its menu jumped back into the text stack on a plain drag,
+and letting go of Alt before the mouse did the same. Now a free label moves freely on any drag (pick a slot in its menu
+to put it back in the stack); Alt / Option (⌥) breaks a stacked label out and stays on for the rest of that drag. Hint
+text and the menu option say Option for Mac. Tested in Chrome (Playwright): stack drag, Alt let go early, menu free +
+plain drag, menu back to a slot.

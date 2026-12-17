@@ -196,7 +196,7 @@
     <div id="layW" style="margin-top:12px"><span class="lab sub-l">Composition</span><div class="seg" id="lay"></div></div>
   </div>
   <div class="grp"><span class="lab">Words</span>
-    <div class="xlbox"><span class="lab">Extra labels — + Add label puts one above the main name. Drag it up or down on the flyer, or pick where it goes, and it lines up with the text. Alt-drag = free position</span>
+    <div class="xlbox"><span class="lab">Extra labels — + Add label puts one above the main name. Drag it up or down on the flyer, or pick where it goes, and it lines up with the text. To place it anywhere: hold Alt / Option (⌥) while you drag, or pick “Free position” in its menu, then just drag it</span>
       <div id="xlList"></div><button type="button" class="btn sm" id="xlAdd">+ Add label</button></div>
     <div data-only="lineup poster timetable">
       <label class="f"><span class="lab">Presenter</span><input type="text" data-k="presenter"></label>
@@ -552,7 +552,8 @@
 
   // ---- extra labels: a list (text, where, size, remove). A label sits IN the text, before or after one of the post's blocks,
   //      so it takes that stack's alignment and padding. Drag it up / down on the flyer and it slots in where the lime line
-  //      shows; hold Alt while dragging to place it freely (it then snaps to the margins, the centre and the other blocks).
+  //      shows; hold Alt / Option while dragging (or pick Free position) to place it freely (it then snaps to the margins,
+//      the centre and the other blocks). A free label stays free on a plain drag; pick a slot in its menu to put it back.
   function drawXL() {
     const st = (i, k, label, v, unit) => `<div class="szrow"><span class="lab" style="margin:0">${label}</span><button type="button" data-xs="${i}" data-xk="${k}" data-d="-1" title="Less">−</button><b>${v}${unit}</b><button type="button" data-xs="${i}" data-xk="${k}" data-d="1" title="More">+</button></div>`;
     $('#xlList').innerHTML = (S.extras || []).map((e, i) => `<div class="xlrow"><input type="text" data-xlt="${i}" value="${escA(e.t)}" placeholder="A TO Z" aria-label="Label ${i + 1} text"><button type="button" class="x-btn" data-xldel="${i}" title="Remove">×</button>
@@ -575,7 +576,7 @@
     const names = xlBlocks(ab).map(b => b.textContent.replace(/\s+/g, ' ').trim().slice(0, 26) || '·');
     document.querySelectorAll('#xlList select[data-xlw]').forEach(sel => {
       const e = S.extras[+sel.dataset.xlw]; if (!e) return;
-      sel.innerHTML = names.map((n, j) => `<option value="${j}:before">Above “${escA(n)}”</option><option value="${j}:after">Below “${escA(n)}”</option>`).join('') + '<option value="free">Free position (Alt-drag)</option>';
+      sel.innerHTML = names.map((n, j) => `<option value="${j}:before">Above “${escA(n)}”</option><option value="${j}:after">Below “${escA(n)}”</option>`).join('') + '<option value="free">Free position (drag anywhere)</option>';
       const at = e.at === 'main' ? mainBlock(ab) : e.at;
       sel.value = Number.isInteger(at) && at >= 0 ? `${Math.min(at, names.length - 1)}:${e.side || 'before'}` : 'free';
     });
@@ -615,10 +616,13 @@
     const gv = document.createElement('div'), gh = document.createElement('div');
     for (const g of [gv, gh]) { g.className = 'xguide'; g.style.display = 'none'; ab.append(g); }
     gv.style.cssText += `;top:0;height:${H}px;width:${1 / k}px`; gh.style.cssText += `;height:${2 / k}px`;
-    let nx = x0, ny = y0, slot = null, free = false, moved = false; el.classList.add('drag');
+    // a label already in free position moves freely on a plain drag; one in the stack breaks out with Alt / Option (⌥),
+    // and once Alt is pressed during a drag it stays free even if the key is let go before the mouse
+    const it0 = S.extras?.[+el.dataset.xli], wasFree = !!it0 && !Number.isInteger(it0.at) && it0.at !== 'main';
+    let nx = x0, ny = y0, slot = null, free = wasFree || ev.altKey, moved = false; el.classList.add('drag');
     const move = e => {
       const dx = (e.clientX - sx) / k, dy = (e.clientY - sy) / k; if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      free = e.altKey; nx = x0 + dx; ny = y0 + dy;
+      free = free || e.altKey; nx = x0 + dx; ny = y0 + dy;
       if (free) {
         const a = snap(nx, w, XS), b = snap(ny, h, YS); if (a) nx += a.d; if (b) ny += b.d;
         gv.style.display = a ? 'block' : 'none'; if (a) gv.style.left = a.v + 'px';
