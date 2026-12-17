@@ -73,7 +73,8 @@ of anything worth keeping. Shift+⌘S saves as a new version.
 margins, text animation (`MOTION`). `assets/js/xport.js` — the builder's file writers (.mov, zip). `builder.html` — the builder.
 
 ## Fonts
-ABC Normal is a commercial typeface by Dinamo; the web files in `assets/fonts/` render these pages only. Licence it before
-using it in other work. Manrope and IBM Plex Mono are open-licence and included in `downloads/fonts/`.
+ABC Normal is a commercial typeface by Dinamo, licensed to Minimal Effort: all 24 weights as .ttf are in
+`downloads/fonts/ABC-Normal/` (and the fonts zip), for Minimal Effort work only. Manrope and IBM Plex Mono are open-licence and
+included in `downloads/fonts/`.
 THE MAZE flyers use 403 Quzie (403TF, commercial): web files in `assets/fonts/quzie/` render these pages; they are not in
 the downloadable font zip. Without them Saira Stencil One (SIL OFL) stands in.

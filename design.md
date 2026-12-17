@@ -7,7 +7,7 @@
 - Grayscale: #EDEFF7 #D3D6E0 #BCBFCC #9DA2B3 #6E7180 #40424D #1E1E24
 
 ## Type
-- Display / flyers: ABC Normal Heavy (Dinamo, commercial; files at iCloud 2_Recursos/Recursos 2021/05_Fonts 2021/Abc Normal/). Tight tracking ≈ -0.03em. Do NOT redistribute font files in the packet; site uses them locally for rendering only and links the licence.
+- Display / flyers: ABC Normal Heavy (Dinamo, commercial; files at iCloud 2_Recursos/Recursos 2021/05_Fonts 2021/Abc Normal/). Tight tracking ≈ -0.03em. 2026-12-16: owner confirmed the licence covers sharing, so all 24 .ttf weights are in downloads/fonts/ABC-Normal/ and the fonts zip.
 - UI / body: Manrope (OFL, Google Fonts) — the guideline template's primary typeface.
 - Mono / meta / signatures: Decima Mono in Figma (commercial, not installed) → web substitute IBM Plex Mono / DM Mono.
 
@@ -165,3 +165,8 @@ and letting go of Alt before the mouse did the same. Now a free label moves free
 to put it back in the stack); Alt / Option (⌥) breaks a stacked label out and stays on for the rest of that drag. Hint
 text and the menu option say Option for Mac. Tested in Chrome (Playwright): stack drag, Alt let go early, menu free +
 plain drag, menu back to a slot.
+
+## 2026-12-16 — ABC Normal .ttf in the downloads
+Owner confirmed Minimal Effort holds the ABC Normal licence and the files can go in. All 24 weights (.ttf, from iCloud
+2_Recursos/Recursos 2021/05_Fonts 2021/Abc Normal/) are in downloads/fonts/ABC-Normal/ and minimal-effort_fonts.zip; the
+Typography card links Heavy, Medium and the zip; README-fonts.txt says "for Minimal Effort work only".
